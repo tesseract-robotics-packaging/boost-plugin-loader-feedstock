@@ -34,19 +34,19 @@ requirements:
 
 tests:
   - package_contents:
-      files:
+      include:
+        - boost_plugin_loader/plugin_loader.h
+      bin:
       - if: win
         then: 
-        - Library/bin/boost_plugin_loader.dll
-        - Library/include/boost_plugin_loader/plugin_loader.h
+        - boost_plugin_loader.dll
+      lib:
       - if: linux
         then: 
-        - lib/libboost_plugin_loader.so
-        - include/boost_plugin_loader/plugin_loader.h    
+        - libboost_plugin_loader.so   
       - if: osx
         then: 
-        - lib/libboost_plugin_loader.dylib
-        - include/boost_plugin_loader/plugin_loader.h
+        - libboost_plugin_loader.dylib
 
 about:
   summary: Plugin loader utility based on Boost.DLL
