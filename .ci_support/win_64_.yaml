@@ -1,0 +1,12 @@
+c_compiler:
+- vs2022
+channel_sources:
+- tesseract-robotics,conda-forge
+channel_targets:
+- tesseract-robotics
+cxx_compiler:
+- vs2022
+libboost_devel:
+- '1.88'
+target_platform:
+- win-64
