@@ -24,13 +24,29 @@ requirements:
     - cmake
     - if: win
       then: ninja
-    - if: linux
+    - if: unix
       then: make
     - ros-industrial-cmake-boilerplate
   host:
     - libboost-devel
   run_exports:
     - ${{ pin_subpackage('boost-plugin-loader', upper_bound='x.x') }}
+
+tests:
+  - package_contents:
+      files:
+      - if: win
+        then: 
+        - Library/bin/boost_plugin_loader.dll
+        - Library/include/boost_plugin_loader/plugin_loader.h
+      - if: linux
+        then: 
+        - lib/libboost_plugin_loader.so
+        - include/boost_plugin_loader/plugin_loader.h    
+      - if: osx
+        then: 
+        - lib/libboost_plugin_loader.dylib
+        - include/boost_plugin_loader/plugin_loader.h
 
 about:
   summary: Plugin loader utility based on Boost.DLL
